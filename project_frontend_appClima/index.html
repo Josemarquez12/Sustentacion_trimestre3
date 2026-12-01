@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Clima</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Dashboard de Clima</h1>
+  </header>
+
+  <main class="app-main">
+
+    <!-- BUSCADOR -->
+    <section class="search-bar">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Busca una ciudad..."
+          aria-label="Nombre de la ciudad"
+        />
+        <button type="submit" id="search-btn">Buscar</button>
+      </form>
+      <div class="unit-toggle" role="group" aria-label="Unidad de temperatura">
+        <button type="button" id="unit-c" class="unit-btn active">°C</button>
+        <button type="button" id="unit-f" class="unit-btn">°F</button>
+      </div>
+    </section>
+
+    <!-- MENSAJES / ESTADOS -->
+    <div id="message-box" class="message-box hidden"></div>
+    <div id="loading-box" class="loading-box hidden">
+      <span class="spinner"></span> Cargando información del clima...
+    </div>
+
+    <!--RESULTADOS DE BÚSQUEDA-->
+    <section id="results-section" class="panel hidden">
+      <h2>Selecciona la ciudad</h2>
+      <ul id="results-list" class="results-list"></ul>
+    </section>
+
+
+    <div class="content-grid">
+      <!-- TARJETA DEL CLIMA -->
+      <section id="weather-card" class="card weather-card hidden">
+        <div class="weather-card__header">
+          <h2 id="city-name">—</h2>
+          <p id="city-region" class="muted">—</p>
+        </div>
+        <div class="weather-card__main">
+          <p id="temperature" class="temperature">—</p>
+          <p id="weather-desc" class="weather-desc">—</p>
+        </div>
+        <ul class="weather-details">
+          <li><span>Viento:</span> <strong id="wind">—</strong></li>
+          <li><span>Hora de la medición:</span> <strong id="measure-time">—</strong></li>
+        </ul>
+
+
+        <!-- RETO 26: Resumen mañana vs hoy -->
+        <div id="tomorrow-summary" class="tomorrow-summary hidden">
+          <h3>Resumen de mañana</h3>
+          <p id="tomorrow-text">—</p>
+        </div>
+      </section>
+
+      
+      <!-- HISTORIAL -->
+      <aside class="card history-card">
+        <h2>Historial</h2>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="muted">Aún no hay búsquedas.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
