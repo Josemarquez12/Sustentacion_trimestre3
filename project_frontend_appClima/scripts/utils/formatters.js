@@ -1,41 +1,25 @@
 // ============================================================
-// TABLA DE CÓDIGOS DEL CLIMA (WMO)
-// La API devuelve un número; aquí lo traducimos a español.
+// FUNCIONES PARA DAR FORMATO A LOS DATOS
 // ============================================================
 
-export const WEATHER_CODES = {
-  0: "Cielo despejado",
-  1: "Mayormente despejado",
-  2: "Parcialmente nublado",
-  3: "Nublado",
-  45: "Niebla",
-  48: "Niebla",
-  51: "Llovizna ligera",
-  53: "Llovizna moderada",
-  55: "Llovizna intensa",
-  56: "Llovizna helada ligera",
-  57: "Llovizna helada intensa",
-  61: "Lluvia ligera",
-  63: "Lluvia moderada",
-  65: "Lluvia fuerte",
-  66: "Lluvia helada ligera",
-  67: "Lluvia helada fuerte",
-  71: "Nevada ligera",
-  73: "Nevada moderada",
-  75: "Nevada fuerte",
-  77: "Granos de nieve",
-  80: "Chubascos ligeros",
-  81: "Chubascos moderados",
-  82: "Chubascos violentos",
-  85: "Chubascos de nieve ligeros",
-  86: "Chubascos de nieve fuertes",
-  95: "Tormenta eléctrica",
-  96: "Tormenta eléctrica con granizo ligero",
-  99: "Tormenta eléctrica con granizo fuerte",
-};
+// Muestra la temperatura con su símbolo (°C o °F)
+export function formatTemperature(value, unit) {
+  if (value == null) return "—";
+  const symbol = unit === "fahrenheit" ? "°F" : "°C";
+  return `${Math.round(value * 10) / 10} ${symbol}`;
+}
 
-// Devuelve la descripción en español.
-// Si el código no existe en la tabla, devuelve un texto por defecto.
-export function getWeatherDescription(code) {
-  return WEATHER_CODES[code] ?? "Estado del clima desconocido";
+// Muestra la velocidad del viento en km/h
+export function formatWind(value) {
+  if (value == null) return "—";
+  return `${Math.round(value * 10) / 10} km/h`;
+}
+
+// Convierte "2025-01-01T14:00" en "14:00".
+// La API ya entrega la hora local de la ciudad (timezone=auto),
+// así que solo extraemos la parte de la hora.
+export function formatLocalTime(isoString) {
+  if (!isoString) return "—";
+  const match = isoString.match(/T(\d{2}:\d{2})/);
+  return match ? match[1] : isoString;
 }
