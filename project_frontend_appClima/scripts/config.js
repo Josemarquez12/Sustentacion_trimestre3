@@ -15,7 +15,6 @@ export const CONFIG = {
     "temperature_2m",   // temperatura
     "wind_speed_10m",   // velocidad del viento
     "weather_code",     // código del estado del clima
-    "time",             // hora de la medición
   ],
 
   // Datos diarios que necesitamos para el RETO 26
