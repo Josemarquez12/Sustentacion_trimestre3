@@ -1,5 +1,6 @@
 // ============================================================
 // PETICIONES A LA API DE OPEN-METEO
+// Aquí solo se habla con la API; no se toca el DOM.
 // ============================================================
 
 import { CONFIG } from "../config.js";
@@ -8,8 +9,8 @@ import { CONFIG } from "../config.js";
 export async function searchCities(query) {
   const url = new URL(CONFIG.GEOCODING_URL);
   url.searchParams.set("name", query);
-  url.searchParams.set("count", "10");
-  url.searchParams.set("language", "es");
+  url.searchParams.set("count", "10");    // hasta 10 resultados
+  url.searchParams.set("language", "es"); // nombres en español
   url.searchParams.set("format", "json");
 
   const response = await fetch(url.toString());
@@ -29,21 +30,28 @@ export async function getWeather(latitude, longitude, unit = "celsius") {
     ? "fahrenheit"
     : "celsius";
 
-  // Construimos la URL manualmente.
-  // Escribimos las variables directamente para evitar errores.
-  const url = 
-    `https://api.open-meteo.com/v1/forecast` +
-    `?latitude=${latitude}` +
-    `&longitude=${longitude}` +
-    `&current=temperature_2m,wind_speed_10m,weather_code` +
-    `&daily=temperature_2m_max` +
-    `&forecast_days=2` +
-    `&timezone=auto` +
-    `&temperature_unit=${unidadLimpia}`;
+  const url = new URL(CONFIG.WEATHER_URL);
+  
+  url.searchParams.set("latitude", latitude);
+  url.searchParams.set("longitude", longitude);
+  url.searchParams.set("forecast_days", CONFIG.FORECAST_DAYS);
+  url.searchParams.set("timezone", CONFIG.TIMEZONE);
+  url.searchParams.set("temperature_unit", unidadLimpia);
 
-  console.log("URL de clima:", url);
+  // Usamos .append() para agregar las variables del clima.
+  // Al usar append repetidamente, URLSearchParams las une automáticamente con comas
+  // y evita que se codifiquen como %2C, antes me causaba error 400.
+  CONFIG.CURRENT_FIELDS.forEach(field => {
+    url.searchParams.append("current", field);
+  });
 
-  const response = await fetch(url);
+  CONFIG.DAILY_FIELDS.forEach(field => {
+    url.searchParams.append("daily", field);
+  });
+
+  console.log("URL de clima:", url.toString());
+
+  const response = await fetch(url.toString());
 
   if (!response.ok) {
     let detalle = "";
